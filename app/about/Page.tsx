@@ -1,4 +1,5 @@
-"use client"
+import Button from "../components/button";
+
 
 export default function About(){
 
@@ -6,13 +7,9 @@ export default function About(){
         <>
         <h1> About Page </h1>
         <p>This is about page </p>
-
-        <button
-         onClick={()=>{
-            alert("hey")
-        }}>
-            click me 
-        </button>
+            
+            <Button />
+        
         </>
     );
 }
