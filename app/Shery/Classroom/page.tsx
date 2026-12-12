@@ -1,27 +1,34 @@
-// import { useRestartServer } from "next/dist/next-devtools/dev-overlay/components/errors/error-overlay-toolbar/use-restart-server";
+import { Suspense } from "react";
 
-
-type user = {
+type User = {
     id:number;
-    name: string;
-    username: string;
-
+    name:string;
+    username:string;
 }
 
-export default async function Classroom(){
-    const response = await fetch('https://jsonplaceholder.typicode.com/users/1')
-    const user = await response.json()
+async function UserList() {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!response.ok) {
+        throw new Error(`Failed to fetch users: ${response.status}`);
+    }
 
-    return(
-        <div>
-           <h1> hello </h1>
-           <p> This is classroom page</p>
-           <ul>
-            {user.map((user:user)=>(
+    const users: User[] = await response.json();
+    return (
+        <ul>
+            {users.map((user) => (
                 <li key={user.id}>{user.name}</li>
             ))}
-           </ul>
+        </ul>
+    );
+}
 
+export default function Classroom() {
+    return(
+        <div>
+            <h1>classroom</h1>
+            <Suspense fallback={<p>Loading users...</p>}>
+                <UserList />
+            </Suspense>
         </div>
     )
 }
