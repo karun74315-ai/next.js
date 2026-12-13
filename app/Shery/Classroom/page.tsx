@@ -1,5 +1,6 @@
 import Filter from "@/app/components/filter";
 import { Suspense } from "react";
+import Loading from "./loading";
 
 
 async function UserList() {
@@ -19,7 +20,7 @@ export default function Classroom() {
     return(
         <div>
             <h1>classroom</h1>
-            <Suspense fallback={<p>Loading users...</p>}>
+            <Suspense fallback={<p><Loading /></p>}>
                 <UserList />
             </Suspense>
         </div>
