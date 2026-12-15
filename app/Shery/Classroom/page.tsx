@@ -20,7 +20,7 @@ export default function Classroom() {
     return(
         <div>
             <h1>classroom</h1>
-            <Suspense fallback={<p><Loading /></p>}>
+            <Suspense fallback={<Loading />}>
                 <UserList />
             </Suspense>
         </div>
